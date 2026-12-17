@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frozen Expedition — 2D Arctic Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-container" aria-label="Frozen Expedition Game Container">
+    <!-- Pixel-art game canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- In-game HUD -->
+    <header id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="hud-label">WARMTH</span>
+          <div class="meter-frame" aria-label="Warmth meter">
+            <div id="warmth-bar" class="meter-fill"></div>
+          </div>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">SHARDS</span>
+          <span id="shard-count" class="hud-value">0</span>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="hud-label">DISTANCE</span>
+          <span id="distance-value" class="hud-value">0m</span>
+        </div>
+        <button id="pause-btn" class="pixel-btn pixel-btn-sm" type="button" title="Pause (P)">
+          II
+        </button>
+      </div>
+    </header>
+
+    <!-- Title / Start Screen Overlay -->
+    <section id="start-screen" class="overlay-screen">
+      <div class="title-panel pixel-frame">
+        <p class="subtitle">2D ARCTIC SURVIVAL ADVENTURE</p>
+        <h1 class="game-title">
+          <span class="title-frozen">FROZEN</span>
+          <span class="title-expedition">EXPEDITION</span>
+        </h1>
+        <p class="tagline">
+          Brave the polar night, gather Aurora Shards, and keep your warmth alive.
+        </p>
+
+        <button id="start-btn" class="pixel-btn pixel-btn-primary" type="button">
+          START EXPEDITION
+        </button>
+
+        <div class="controls-legend" aria-label="Game Controls">
+          <div class="control-item">
+            <kbd>A</kbd><kbd>D</kbd> / <kbd>&larr;</kbd><kbd>&rarr;</kbd>
+            <span>Move</span>
+          </div>
+          <div class="control-item">
+            <kbd>SPACE</kbd> / <kbd>W</kbd>
+            <span>Jump</span>
+          </div>
+          <div class="control-item">
+            <kbd>P</kbd>
+            <span>Pause</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause / Game Over Overlay -->
+    <section id="status-screen" class="overlay-screen hidden">
+      <div class="title-panel pixel-frame">
+        <h2 id="status-title" class="status-title">PAUSED</h2>
+        <p id="status-message" class="tagline">Take shelter from the blizzard.</p>
+
+        <div id="status-stats" class="status-stats hidden">
+          <div class="stat-box">
+            <span class="hud-label">DISTANCE</span>
+            <span id="final-distance" class="hud-value">0m</span>
+          </div>
+          <div class="stat-box">
+            <span class="hud-label">SHARDS</span>
+            <span id="final-shards" class="hud-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="hud-label">BEST</span>
+            <span id="best-distance" class="hud-value">0m</span>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="resume-btn" class="pixel-btn pixel-btn-primary" type="button">
+            RESUME
+          </button>
+          <button id="restart-btn" class="pixel-btn pixel-btn-secondary" type="button">
+            NEW EXPEDITION
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js" defer></script>
+</body>
+</html>

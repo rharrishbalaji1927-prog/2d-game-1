@@ -1,0 +1,383 @@
+/* ==========================================================================
+   FROZEN EXPEDITION — Pixel-Art Arctic Theme
+   ========================================================================== */
+
+:root {
+  /* Arctic Night & Glacier Palette */
+  --bg-deep: #040914;
+  --bg-panel: rgba(8, 22, 42, 0.88);
+  --border-dark: #09172b;
+  --border-mid: #1d4e78;
+  --border-ice: #7dd3fc;
+  --frost-white: #e8f7ff;
+  --ice-cyan: #38bdf8;
+  --aurora-green: #34d399;
+  --aurora-teal: #2dd4bf;
+  --ember-orange: #fb923c;
+  --danger-red: #f87171;
+  --text-muted: #93c5fd;
+
+  /* Fonts */
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  --font-retro: 'VT323', 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  color: var(--frost-white);
+  font-family: var(--font-pixel);
+  user-select: none;
+  -webkit-font-smoothing: none;
+}
+
+/* ==========================================================================
+   Full-Screen Game Container & Canvas
+   ========================================================================== */
+
+#game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #0c2240 0%, #061020 55%, #030710 100%);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Subtle CRT / Frost Scanline Vignette */
+#game-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 58%, rgba(2, 6, 16, 0.55) 100%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Pixel-Art Frames & Overlays
+   ========================================================================== */
+
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(4, 11, 24, 0.45);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.2s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.pixel-frame {
+  background: var(--bg-panel);
+  border: 4px solid var(--border-ice);
+  box-shadow:
+    0 0 0 4px var(--border-dark),
+    0 0 0 8px var(--border-mid),
+    0 18px 45px rgba(0, 0, 0, 0.75),
+    inset 0 0 28px rgba(56, 189, 248, 0.14);
+}
+
+.title-panel {
+  width: min(620px, 94vw);
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+}
+
+/* ==========================================================================
+   Typography & Title Styling
+   ========================================================================== */
+
+.subtitle {
+  font-size: clamp(0.55rem, 1.4vw, 0.72rem);
+  letter-spacing: 0.2em;
+  color: var(--aurora-teal);
+  text-shadow: 2px 2px 0 #04101f;
+}
+
+.game-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.title-frozen {
+  font-size: clamp(1.85rem, 5.5vw, 3.3rem);
+  color: var(--frost-white);
+  text-shadow:
+    0 4px 0 #1e6091,
+    0 8px 0 #082038,
+    0 0 22px rgba(125, 211, 252, 0.55);
+}
+
+.title-expedition {
+  font-size: clamp(1.35rem, 4vw, 2.35rem);
+  color: var(--ice-cyan);
+  text-shadow:
+    0 4px 0 #0c4a6e,
+    0 7px 0 #06182b,
+    0 0 18px rgba(52, 211, 153, 0.35);
+}
+
+.status-title {
+  font-size: clamp(1.35rem, 3.5vw, 2rem);
+  color: var(--frost-white);
+  text-shadow: 0 4px 0 #0c4a6e;
+}
+
+.tagline {
+  font-family: var(--font-retro);
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  line-height: 1.35;
+  color: var(--text-muted);
+  max-width: 44ch;
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   Pixel Buttons
+   ========================================================================== */
+
+.pixel-btn {
+  font-family: var(--font-pixel);
+  cursor: pointer;
+  border: 3px solid var(--frost-white);
+  text-transform: uppercase;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.pixel-btn-primary {
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  padding: 1rem 1.75rem;
+  color: #041322;
+  background: linear-gradient(180deg, #a5f3fc 0%, #38bdf8 100%);
+  box-shadow:
+    0 5px 0 #0369a1,
+    0 9px 18px rgba(0, 0, 0, 0.45);
+}
+
+.pixel-btn-primary:hover {
+  background: linear-gradient(180deg, #cffafe 0%, #7dd3fc 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 0 #0369a1,
+    0 12px 22px rgba(56, 189, 248, 0.35);
+}
+
+.pixel-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0369a1;
+}
+
+.pixel-btn-secondary {
+  font-size: clamp(0.7rem, 1.7vw, 0.85rem);
+  padding: 0.9rem 1.35rem;
+  color: var(--frost-white);
+  background: #102a49;
+  border-color: var(--border-ice);
+  box-shadow: 0 5px 0 #071629;
+}
+
+.pixel-btn-secondary:hover {
+  background: #173a63;
+  transform: translateY(-2px);
+}
+
+.pixel-btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #071629;
+}
+
+.pixel-btn-sm {
+  font-size: 0.7rem;
+  padding: 0.45rem 0.65rem;
+  color: var(--frost-white);
+  background: rgba(12, 34, 64, 0.9);
+  border-color: var(--border-ice);
+  box-shadow: 0 3px 0 #061426;
+}
+
+.pixel-btn-sm:hover {
+  background: #163d6e;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Controls Legend & Stats
+   ========================================================================== */
+
+.controls-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem 1.4rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid rgba(125, 211, 252, 0.25);
+  width: 100%;
+}
+
+.control-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-retro);
+  font-size: 1.25rem;
+  color: var(--text-muted);
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--frost-white);
+  background: #0d2645;
+  border: 2px solid var(--border-ice);
+  box-shadow: 0 2px 0 #040d1a;
+}
+
+.status-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem;
+  background: rgba(5, 14, 29, 0.75);
+  border: 2px solid var(--border-mid);
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* ==========================================================================
+   In-Game HUD
+   ========================================================================== */
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  pointer-events: none;
+}
+
+.hud button {
+  pointer-events: auto;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: rgba(6, 18, 36, 0.78);
+  border: 3px solid var(--border-ice);
+  box-shadow: 0 4px 0 #040d1a;
+  padding: 0.55rem 0.9rem;
+}
+
+.hud-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hud-label {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.hud-value {
+  font-size: 0.78rem;
+  color: var(--frost-white);
+  text-shadow: 2px 2px 0 #040d1a;
+}
+
+.meter-frame {
+  width: clamp(90px, 14vw, 150px);
+  height: 14px;
+  background: #061224;
+  border: 2px solid var(--frost-white);
+  padding: 2px;
+}
+
+.meter-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #f97316 0%, #fbbf24 55%, #38bdf8 100%);
+  transition: width 0.12s linear;
+}
+
+@media (max-width: 640px) {
+  .hud {
+    padding: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .hud-group {
+    padding: 0.45rem 0.65rem;
+    gap: 0.75rem;
+  }
+
+  .status-stats {
+    grid-template-columns: 1fr;
+  }
+}
